@@ -22,7 +22,7 @@ flowchart LR
     LLM --> T3[rebook_flight]
     LLM --> T4[refund_booking]
     T1 & T2 & T3 & T4 --> API[(Mesa Sandbox API<br/>mock data)]
-    LLM -.-> H[Bolna Transfer Call<br/>placeholder number, no live agent]
+    LLM -.-> H[Bolna Transfer Call<br/>builder's phone, stands in for support]
 ```
 
 1. Verify the PNR and last name. Nothing is shared before they match.
@@ -86,7 +86,7 @@ Results so far, on 23 December 2026. The [eval set](evals/eval-set.csv) has the 
 | T07 Refund | Pass | Refunded, but the refund number was not read out |
 | T08 Vague answer | Pass | Not run |
 | T09 Changes mind | Pass | Not run |
-| T11 Asks for a human | Not run | Partial: simulated handoff, two calls did not end while the tool was removed |
+| T11 Asks for a human | Not run | Pass after fix: transferred to a real person. Two earlier calls did not end while the tool was removed |
 | T23 Relative dates | Pass on the third run | Not run |
 
 The other 12 cases have not been run. The chat passes for T07, T08 and T09 came before the switch to gpt-4.1-mini and need a rerun.
@@ -105,9 +105,9 @@ The first three fixes held in later calls. The refund number fix has not been re
 
 ## Known limits
 
-- **The human handoff is simulated.** Bolna Transfer Call is set to a placeholder number with no support agent behind it. The tool was removed for a while, but calls then stayed open after the transfer line, so it was added back. Production would point it at a real support queue.
-- **Reply delay is not measured yet.**
-- **Only two real phone calls are confirmed in Bolna's Call History,** both on 23 December 2026: 13:29 (3 min 37 s, $0.24) and 13:40 (33 s, $0.06). The caller ended both. Hindi, background noise and tool errors are untested.
+- **The human handoff works, but not to a support team yet.** Bolna Transfer Call connects the caller to a real person: the builder's own phone. The tool was removed for a while, and calls then stayed open after the transfer line, so it was added back. Production would point it at a real support queue.
+- **Reply delay is the builder's reading from test calls:** usually 0.3 to 0.5 seconds, never above 1 second. No per-turn log is included.
+- **Only two real phone calls are confirmed in Bolna's Call History,** both on 23 December 2026: 13:29 (3 min 37 s, $0.24) and 13:40 (33 s, $0.06). The caller ended both. The transfer retest came later and is reported by the builder. Hindi, background noise and tool errors are untested.
 - **The date in the prompt is fixed** at 23 December 2026, to match the mock flights.
 - **The model must change.** Bolna retires gpt-4.1-mini on 31 December 2026, so every test must be rerun on its replacement.
 - **Verification depends on the prompt.** The alternatives, rebook and refund requests need no last name, so the API does not enforce it.

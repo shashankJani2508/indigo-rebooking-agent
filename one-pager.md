@@ -8,8 +8,8 @@ Mesa School case study. Mock data. Not affiliated with IndiGo.
 
 | Measure | Result |
 |---|---|
-| Median reply delay per turn | Not measured yet |
-| Worst reply delay per turn | Not measured yet |
+| Typical reply delay per turn | 0.3 to 0.5 s (builder's reading, test calls) |
+| Worst reply delay per turn | Under 1 s (builder's reading, test calls) |
 | Call length | 3 min 37 s on one real phone booking (13:29, 23 Dec 2026). No average yet |
 | Calls resolved without a human | Not measured yet |
 
@@ -51,7 +51,7 @@ This assumes one answered call per passenger, and that human and agent calls las
 | Wrong booking or refund | Reads the choice back and waits for a clear yes |
 | Data shared with the wrong person | Shares nothing until PNR and last name match |
 | Invented facts | Rule to use only tool results. One voice test broke this, and a new rule was added |
-| No real human handoff | Simulated in this demo. Must be built before a pilot |
+| Handoff goes to one phone | Transfer reaches a real person (the builder's phone). A support queue is needed before a pilot |
 
 ## Ask
 
