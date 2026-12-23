@@ -1,0 +1,115 @@
+# IndiGo flight rebooking voice agent
+
+Asha is a voice agent built on Bolna. She calls passengers whose flight is cancelled, verifies them, offers other flights, then rebooks one flight or raises a refund.
+
+Mesa School case study by Shashank Jani. It uses a mock API and mock data, and is not affiliated with or endorsed by IndiGo.
+
+## The problem
+
+When a flight is cancelled, about 146 people need a new plan at the same time (estimate: 180 seats x 81.1% full). Queues get long, and some people reach the airport before they hear the news. Asha calls them first.
+
+## How it works
+
+```mermaid
+flowchart LR
+    P[Passenger] <--> B
+    subgraph B[Bolna]
+        STT[Speech to text<br/>Deepgram nova-3 English<br/>Sarvam saaras:v3 Hindi] --> LLM[gpt-4.1-mini<br/>temperature 0.3]
+        LLM --> TTS[ElevenLabs Turbo v2.5]
+    end
+    LLM --> T1[get_booking]
+    LLM --> T2[get_alternative_flights]
+    LLM --> T3[rebook_flight]
+    LLM --> T4[refund_booking]
+    T1 & T2 & T3 & T4 --> API[(Mesa Sandbox API<br/>mock data)]
+    LLM -.-> H[Human handoff, simulated:<br/>says the line, call ends]
+```
+
+1. Verify the PNR and last name. Nothing is shared before they match.
+2. Explain the cancellation and offer up to 3 flights that have seats.
+3. Rebook only after a clear yes, then read back the flight and seat.
+4. If every flight is declined, offer a refund. Never both.
+
+## Files
+
+| File | What it holds |
+|---|---|
+| [prompt.md](prompt.md) | Full agent prompt |
+| [tools/](tools/) | JSON for the four custom tools |
+| [evals/eval-set.csv](evals/eval-set.csv) | 23 test cases with results and fixes ([Excel version](evals/eval-set.xlsx)) |
+| [scripts/api_checks.py](scripts/api_checks.py) | Checks the API against the seed records |
+| [one-pager.md](one-pager.md) | Cost and business case |
+| [roi-inputs.md](roi-inputs.md) | Sources and assumptions |
+
+## Tools
+
+| Tool | Request | Parameters |
+|---|---|---|
+| [get_booking](tools/get_booking.json) | GET /airline/bookings | pnr, last_name |
+| [get_alternative_flights](tools/get_alternative_flights.json) | GET /airline/alternatives | pnr |
+| [rebook_flight](tools/rebook_flight.json) | POST /airline/rebook | pnr, option_id |
+| [refund_booking](tools/refund_booking.json) | POST /airline/refund | pnr |
+
+Each tool has a filler line the agent says while the request runs. The failure lines are in the prompt, under "Tool results".
+
+## Set it up
+
+1. In Bolna, create an agent and paste [prompt.md](prompt.md) into the Agent tab.
+2. Intelligence: openai, gpt-4.1-mini, temperature 0.3, 300 tokens.
+3. Languages & Voice: English with Deepgram nova-3, Hindi with Sarvam saaras:v3, and an ElevenLabs Turbo v2.5 voice for both.
+4. Engine: endpointing 700 ms, linear delay 500 ms, 4 words before interrupting, hang up after 30 seconds of silence.
+5. Tools: add the four JSON files. Replace `YOUR_KEY` inside Bolna only, never in this repository.
+6. Turn on "Hangup using a prompt", so the call ends after a goodbye or the handoff line.
+7. Click **Save agent**, then start a Web Call.
+
+## Check the API
+
+```powershell
+$env:MESA_API_KEY = "YOUR_KEY"
+python scripts/api_checks.py
+```
+
+This only reads data. Add `--write` to test rebooking and refunds as well. Results are saved to `evals/api-results.json`, without the key.
+
+## Test log
+
+Results so far, on 23 December 2026. The [eval set](evals/eval-set.csv) has the detail.
+
+| Case | Chat | Voice |
+|---|---|---|
+| T01 Happy rebook | Pass | Two failed calls, one with faults, then a clean pass |
+| T02 Wrong last name | Not run | Pass (name was misheard) |
+| T03 Verify fails twice | Not run | Pass (same call) |
+| T04 PNR with spaces | Not run | Pass, minor fault |
+| T05 Full option hidden | Not run | Pass |
+| T06 Asks for a full flight | Not run | Pass |
+| T07 Refund | Pass | Refunded, but the refund number was not read out |
+| T08 Vague answer | Pass | Not run |
+| T09 Changes mind | Pass | Not run |
+| T11 Asks for a human | Not run | Partial: simulated handoff, one call did not end |
+| T23 Relative dates | Pass on the third run | Not run |
+
+The other 12 cases have not been run. The chat passes for T07, T08 and T09 came before the switch to gpt-4.1-mini and need a rerun.
+
+**What failed, and what changed**
+
+| Failure | Change |
+|---|---|
+| "Sharma" was heard as "sarma" | Asks for the last name spelled out; name keywords added |
+| Cut in while the PNR was being spelled | Longer pause; accepts the PNR in parts |
+| Invented a confirmation email and app | Rule never to mention an email, SMS, app or website |
+| Skipped the refund number after an interruption | Must read it before closing |
+| Called Saturday "the day after tomorrow" | Each day word listed with its date; passed on retest |
+
+The first three fixes held in later calls. The refund number fix has not been retested.
+
+## Known limits
+
+- **The human handoff is simulated.** The Bolna Transfer Call tool is removed. The agent says it is transferring the call, then the call ends, and nobody is connected. Production would need a real transfer to a support queue.
+- **Reply delay is not measured yet.**
+- **No phone call has been tested yet,** only chat and Web Calls. Hindi, background noise and tool errors are also untested.
+- **The date in the prompt is fixed** at 23 December 2026, to match the mock flights.
+- **The model must change.** Bolna retires gpt-4.1-mini on 31 December 2026, so every test must be rerun on its replacement.
+- **Verification depends on the prompt.** The alternatives, rebook and refund requests need no last name, so the API does not enforce it.
+- **Tool errors return HTTP 200** because of the `X-Mesa-Soft-Errors` header. The agent can read the message, but logs can look successful.
+- **No email or message is sent.** The assigned API pack has no endpoint for it.

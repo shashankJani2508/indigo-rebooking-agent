@@ -1,0 +1,5 @@
+.env
+*.local.json
+
+pitch-deck.pptx
+__pycache__/
