@@ -20,9 +20,8 @@ Target: every reply within 2.5 seconds.
 | | Voice agent | Human agent |
 |---|---|---|
 | Per minute | $0.06, about ₹5.40 | about ₹9.50 (estimate) |
-| Per call, 3 minutes (assumed) | ₹16.20 (estimate) | ₹28.50 (estimate) |
 | One real call, 3 min 37 s | $0.24, about ₹21.60 | about ₹34.40 for the same time (estimate) |
-| Per resolved call | ₹27.60 at 60% resolved, with human backup (estimate) | ₹28.50 (estimate) |
+| Per resolved call | about ₹35.30 at 60% resolved, with human backup (estimate) | about ₹34.40 (estimate) |
 
 $0.06 is the rate shown in Bolna on 23 December 2026. Rupees assume ₹90 per dollar. The two phone calls checked fit billing by the started minute: 3 min 37 s cost $0.24 and 33 s cost $0.06. The human cost assumes a ₹60,000 monthly seat and 6,336 talk minutes.
 
@@ -30,13 +29,14 @@ $0.06 is the rate shown in Bolna on 23 December 2026. Rupees assume ₹90 per do
 
 About 25,500 passengers are affected in a normal month. When the agent cannot finish a call, a human handles it again, so that call costs both.
 
-| Calls resolved by the agent | Cost per minute, with human backup | Monthly saving per minute of call length |
+| Calls resolved by the agent | Cost per call, with human backup | Monthly result on 25,500 calls |
 |---|---|---|
-| 100% | ₹5.40 | about ₹1.05 lakh |
-| 60% (pilot target) | ₹9.20 | about ₹7,650 |
-| 57% | about ₹9.50 | Break-even |
+| 100% | ₹21.60 | saves about ₹3.25 lakh |
+| 80% | about ₹28.50 | saves about ₹1.5 lakh |
+| 63% | about ₹34.40 | Break-even |
+| 60% (pilot target) | about ₹35.30 | costs about ₹25,000 more |
 
-This assumes one answered call per passenger, and that human and agent calls last equally long. For a 3-minute call that is about ₹23,000 a month at 60% resolved and ₹3.1 lakh at 100%. If setup costs ₹1 lakh (assumption), payback at 60% is about 4.4 months.
+This uses the one real call (3 min 37 s, $0.24), not an average. It treats a human call as equally long and counts one answered call per passenger. There is no setup quote yet, so no payback figure is claimed: payback = setup cost ÷ monthly saving.
 
 ## Why surge days matter more
 
@@ -55,6 +55,6 @@ This assumes one answered call per passenger, and that human and agent calls las
 
 ## Ask
 
-A 4-week pilot on one route. Continue if 60% or more of answered calls end in a rebooking or refund with no human, and no action is taken without a clear yes. Because 60% is close to break-even, agree the surge-day value before starting.
+A 4-week pilot on one route. Continue if 60% or more of answered calls end in a rebooking or refund with no human, and no action is taken without a clear yes. On the one real call, break-even is 63%, so 60% alone does not pay back on normal days. Agree the surge-day value before starting.
 
 Sources: [roi-inputs.md](roi-inputs.md). Tests: [evals/eval-set.csv](evals/eval-set.csv).
