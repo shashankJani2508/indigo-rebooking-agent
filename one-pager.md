@@ -10,7 +10,7 @@ Mesa School case study. Mock data. Not affiliated with IndiGo.
 |---|---|
 | Median reply delay per turn | Not measured yet |
 | Worst reply delay per turn | Not measured yet |
-| Average call length | Not measured yet |
+| Call length | 3 min 37 s on one real phone booking (13:29, 23 Dec 2026). No average yet |
 | Calls resolved without a human | Not measured yet |
 
 Target: every reply within 2.5 seconds.
@@ -20,10 +20,11 @@ Target: every reply within 2.5 seconds.
 | | Voice agent | Human agent |
 |---|---|---|
 | Per minute | $0.06, about ₹5.40 | about ₹9.50 (estimate) |
-| Per call | ₹5.40 x minutes: not measured yet | ₹9.50 x minutes: not measured yet |
-| Per resolved call | Cost per call ÷ share resolved: not measured yet | Not measured yet |
+| Per call, 3 minutes (assumed) | ₹16.20 (estimate) | ₹28.50 (estimate) |
+| One real call, 3 min 37 s | $0.24, about ₹21.60 | about ₹34.40 for the same time (estimate) |
+| Per resolved call | ₹27.60 at 60% resolved, with human backup (estimate) | ₹28.50 (estimate) |
 
-$0.06 is the rate shown in Bolna on 23 December 2026. Rupees assume ₹90 per dollar. The human cost assumes a ₹60,000 monthly seat and 6,336 talk minutes.
+$0.06 is the rate shown in Bolna on 23 December 2026. Rupees assume ₹90 per dollar. The two phone calls checked fit billing by the started minute: 3 min 37 s cost $0.24 and 33 s cost $0.06. The human cost assumes a ₹60,000 monthly seat and 6,336 talk minutes.
 
 ## Business case (estimates)
 
@@ -35,7 +36,7 @@ About 25,500 passengers are affected in a normal month. When the agent cannot fi
 | 60% (pilot target) | ₹9.20 | about ₹7,650 |
 | 57% | about ₹9.50 | Break-even |
 
-This assumes one answered call per passenger, and that human and agent calls last equally long. It leaves out setup cost, so there is no payback figure yet.
+This assumes one answered call per passenger, and that human and agent calls last equally long. For a 3-minute call that is about ₹23,000 a month at 60% resolved and ₹3.1 lakh at 100%. If setup costs ₹1 lakh (assumption), payback at 60% is about 4.4 months.
 
 ## Why surge days matter more
 
