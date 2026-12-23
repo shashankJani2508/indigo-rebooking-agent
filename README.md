@@ -22,7 +22,7 @@ flowchart LR
     LLM --> T3[rebook_flight]
     LLM --> T4[refund_booking]
     T1 & T2 & T3 & T4 --> API[(Mesa Sandbox API<br/>mock data)]
-    LLM -.-> H[Human handoff, simulated:<br/>says the line, call ends]
+    LLM -.-> H[Bolna Transfer Call<br/>placeholder number, no live agent]
 ```
 
 1. Verify the PNR and last name. Nothing is shared before they match.
@@ -58,8 +58,8 @@ Each tool has a filler line the agent says while the request runs. The failure l
 2. Intelligence: openai, gpt-4.1-mini, temperature 0.3, 300 tokens.
 3. Languages & Voice: English with Deepgram nova-3, Hindi with Sarvam saaras:v3, and an ElevenLabs Turbo v2.5 voice for both.
 4. Engine: endpointing 700 ms, linear delay 500 ms, 4 words before interrupting, hang up after 30 seconds of silence.
-5. Tools: add the four JSON files. Replace `YOUR_KEY` inside Bolna only, never in this repository.
-6. Turn on "Hangup using a prompt", so the call ends after a goodbye or the handoff line.
+5. Tools: add the four JSON files. Replace `YOUR_KEY` inside Bolna only, never in this repository. Then add Bolna's built-in Transfer Call tool with your own support number.
+6. Turn on "Hangup using a prompt", so the call ends after a goodbye.
 7. Click **Save agent**, then start a Web Call.
 
 ## Check the API
@@ -86,7 +86,7 @@ Results so far, on 23 December 2026. The [eval set](evals/eval-set.csv) has the 
 | T07 Refund | Pass | Refunded, but the refund number was not read out |
 | T08 Vague answer | Pass | Not run |
 | T09 Changes mind | Pass | Not run |
-| T11 Asks for a human | Not run | Partial: simulated handoff, one call did not end |
+| T11 Asks for a human | Not run | Partial: simulated handoff, two calls did not end while the tool was removed |
 | T23 Relative dates | Pass on the third run | Not run |
 
 The other 12 cases have not been run. The chat passes for T07, T08 and T09 came before the switch to gpt-4.1-mini and need a rerun.
@@ -105,7 +105,7 @@ The first three fixes held in later calls. The refund number fix has not been re
 
 ## Known limits
 
-- **The human handoff is simulated.** The Bolna Transfer Call tool is removed. The agent says it is transferring the call, then the call ends, and nobody is connected. Production would need a real transfer to a support queue.
+- **The human handoff is simulated.** Bolna Transfer Call is set to a placeholder number with no support agent behind it. The tool was removed for a while, but calls then stayed open after the transfer line, so it was added back. Production would point it at a real support queue.
 - **Reply delay is not measured yet.**
 - **No phone call has been tested yet,** only chat and Web Calls. Hindi, background noise and tool errors are also untested.
 - **The date in the prompt is fixed** at 23 December 2026, to match the mock flights.
