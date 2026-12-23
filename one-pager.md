@@ -10,7 +10,7 @@ Mesa School case study. Mock data. Not affiliated with IndiGo.
 |---|---|
 | Typical reply delay per turn | 0.3 to 0.5 s (builder's reading, test calls) |
 | Worst reply delay per turn | Under 1 s (builder's reading, test calls) |
-| Call length | 3 min 37 s on one real phone booking (13:29, 23 Dec 2026). No average yet |
+| Call length | 3 to 4 minutes for a full booking. The real call at 13:29 on 23 Dec 2026 took 3 min 37 s |
 | Calls resolved without a human | Not measured yet |
 
 Target: every reply within 2.5 seconds.
@@ -21,9 +21,18 @@ Target: every reply within 2.5 seconds.
 |---|---|---|
 | Per minute | $0.06, about ₹5.40 | about ₹9.50 (estimate) |
 | One real call, 3 min 37 s | $0.24, about ₹21.60 | about ₹34.40 for the same time (estimate) |
-| Per resolved call | about ₹35.30 at 60% resolved, with human backup (estimate) | about ₹34.40 (estimate) |
+| Per resolved call | about ₹31.90 at 70% resolved, ₹28.50 at 80%, with human backup (estimate) | about ₹34.40 (estimate) |
 
-$0.06 is the rate shown in Bolna on 23 December 2026. Rupees assume ₹90 per dollar. The two phone calls checked fit billing by the started minute: 3 min 37 s cost $0.24 and 33 s cost $0.06. The human cost assumes a ₹60,000 monthly seat and 6,336 talk minutes.
+$0.06 is the rate shown in Bolna on 23 December 2026. Rupees assume ₹90 per dollar. The two phone calls checked fit billing by the started minute: 3 min 37 s cost $0.24 and 33 s cost $0.06. 
+
+**How the human ₹34.40 is worked out**
+
+1. One seat costs about ₹60,000 a month, the midpoint of Acefone's ₹40,000 to ₹80,000. About ₹35,000 of that is pay, a figure a hospital operations head gave me in field work. The remaining ₹25,000 is treated as overheads (estimate).
+2. Talk time: 22 days x 8 hours x 60 minutes x 60% on calls = 6,336 minutes (assumed).
+3. ₹60,000 ÷ 6,336 = about ₹9.50 a minute.
+4. ₹9.50 x 3 min 37 s (3.617 minutes) = about ₹34.40.
+
+On pay alone the call would cost about ₹20, less than the agent's ₹21.60. The saving depends on counting the full seat cost.
 
 ## Business case (estimates)
 
@@ -32,11 +41,12 @@ About 25,500 passengers are affected in a normal month. When the agent cannot fi
 | Calls resolved by the agent | Cost per call, with human backup | Monthly result on 25,500 calls |
 |---|---|---|
 | 100% | ₹21.60 | saves about ₹3.25 lakh |
-| 80% | about ₹28.50 | saves about ₹1.5 lakh |
+| 80% (pilot aim) | about ₹28.50 | saves about ₹1.5 lakh |
+| 70% (pilot minimum) | about ₹31.90 | saves about ₹62,000 |
 | 63% | about ₹34.40 | Break-even |
-| 60% (pilot target) | about ₹35.30 | costs about ₹25,000 more |
+| 60% | about ₹35.30 | costs about ₹25,000 more |
 
-This uses the one real call (3 min 37 s, $0.24), not an average. It treats a human call as equally long and counts one answered call per passenger. There is no setup quote yet, so no payback figure is claimed: payback = setup cost ÷ monthly saving.
+This uses the one real call (3 min 37 s, $0.24), not an average. It treats a human call as equally long and counts one answered call per passenger. The real setup so far is one person, one day and Bolna credit. The client's setup is not quoted yet, so no payback figure is claimed: payback = that quote ÷ monthly saving.
 
 ## Why surge days matter more
 
@@ -55,6 +65,6 @@ This uses the one real call (3 min 37 s, $0.24), not an average. It treats a hum
 
 ## Ask
 
-A 4-week pilot on one route. Continue if 60% or more of answered calls end in a rebooking or refund with no human, and no action is taken without a clear yes. On the one real call, break-even is 63%, so 60% alone does not pay back on normal days. Agree the surge-day value before starting.
+A 4-week pilot on one route. Continue if 70% or more of answered calls (aim: 80%) end in a rebooking or refund with no human, and no action is taken without a clear yes. The target is a proposal. Break-even on the one real call is 63%.
 
 Sources: [roi-inputs.md](roi-inputs.md). Tests: [evals/eval-set.csv](evals/eval-set.csv).

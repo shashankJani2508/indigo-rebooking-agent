@@ -107,7 +107,8 @@ The first three fixes held in later calls. The refund number fix has not been re
 
 - **The human handoff works, but not to a support team yet.** Bolna Transfer Call connects the caller to a real person: the builder's own phone. The tool was removed for a while, and calls then stayed open after the transfer line, so it was added back. Production would point it at a real support queue.
 - **Reply delay is the builder's reading from test calls:** usually 0.3 to 0.5 seconds, never above 1 second. No per-turn log is included.
-- **Only two real phone calls are confirmed in Bolna's Call History,** both on 23 December 2026: 13:29 (3 min 37 s, $0.24) and 13:40 (33 s, $0.06). The caller ended both. The transfer retest came later and is reported by the builder. Hindi, background noise and tool errors are untested.
+- **Only two real phone calls are confirmed in Bolna's Call History,** both on 23 December 2026: 13:29 (3 min 37 s, $0.24) and 13:40 (33 s, $0.06). The caller ended both. The transfer retest came later and is reported by the builder. The full 13:29 call is in the [phone test transcript](https://docs.google.com/document/d/1OpveMIaTtPiGJ33EKnmx114Ohc-kziesksNGZI3Be7w/edit).
+- **Hindi worked well in the builder's own calls,** but the mid-call switch (T17) has no logged result. Background noise and tool errors are untested.
 - **The date in the prompt is fixed** at 23 December 2026, to match the mock flights.
 - **The model must change.** Bolna retires gpt-4.1-mini on 31 December 2026, so every test must be rerun on its replacement.
 - **Verification depends on the prompt.** The alternatives, rebook and refund requests need no last name, so the API does not enforce it.

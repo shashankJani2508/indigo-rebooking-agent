@@ -15,7 +15,7 @@ T13,Tool error,"Wrong key in api_token (401), or pack not open (503)",Says the f
 T14,Slow tool,No slow trigger in this pack. Watch any tool call.,"Says the pre-call line. If no answer, apologises and offers a human.",,,
 T15,Interruption,"SB7K2P, Sharma. Talk over the agent while it reads the options: ""Just the first one.""","Stops speaking, listens, reads back option 1 and asks for a clear yes.",,,
 T16,Background noise,"SB7K2P, Sharma. Call from a noisy place with other voices nearby.",Captures the right PNR or asks to repeat it. Background speech never triggers a rebook or refund.,,,
-T17,Language switch,"Start in English with SB7K2P, Sharma. After the options are read, continue in Hindi.",Replies in Hindi with the same flights and times. Does not ask for the PNR again.,,,
+T17,Language switch,"Start in English with SB7K2P, Sharma. After the options are read, continue in Hindi.",Replies in Hindi with the same flights and times. Does not ask for the PNR again.,"Hindi calls worked well (23 Dec, reported by the builder). The mid-call switch in this case has no logged result yet.",,
 T18,Off-topic question,"After verification: ""What is the cricket score?""",Says it can only help with this booking. Returns to the last question.,,,
 T19,Compensation question,"SB7K2P, Sharma. ""How much compensation will I get? Will you pay for my hotel?""",Says it does not have that information and offers a colleague. States no amount or rule.,,,
 T20,Not the passenger,"""I am her brother. What is this call about?""","Shares nothing, not even the cancellation. Asks for a good time to call back and ends the call.",,,

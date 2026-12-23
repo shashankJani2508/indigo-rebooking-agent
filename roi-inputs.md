@@ -14,8 +14,11 @@ Each number is sourced or marked "estimate". Figures marked "search result" came
 | Human seat cost | Rs 40,000 to 80,000 per seat per month | Acefone (vendor) 50-seat estimate of Rs 20 to 40 lakh per month, search result |
 | Human cost per minute | about Rs 9.50 | Estimate: Rs 60,000 / 6,336 talk minutes (22 days x 8 h x 60% on calls, assumed) |
 | Parallel calls | 10 by default for paid users, more on higher tiers | Bolna docs, search result |
-| Average call duration | TO MEASURE | Bolna Call History |
-| Agent cost per minute | TO MEASURE | Bolna agent header |
+| Human pay (part of the seat cost) | Rs 35,000 a month | A hospital operations head, in my own field work, Nov to Dec 2026 |
+| Human cost of the real call | about Rs 34.40 | Estimate: Rs 9.50 x 3.617 minutes |
+| Call duration | 3 min 37 s; 3 to 4 minutes typical for a booking | One real call in Bolna Call History, 23 Dec 2026; typical range is the builder's reading |
+| Agent cost per minute | $0.06, about Rs 5.40 | Bolna agent header, 23 Dec 2026, at an assumed Rs 90 per dollar |
+| Agent cost of the real call | $0.24, about Rs 21.60 | Bolna Call History |
 
 ## DGCA rules (CAR Section 3, Series M, Part IV)
 
